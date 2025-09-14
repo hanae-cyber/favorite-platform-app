@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Vote : Site préféré dans le monde</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    select, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+    canvas {
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌍 Quel est ton site préféré ?</h1>
+
+  <label for="country">Choisis ton pays :</label>
+  <select id="country">
+   <option >United States</option>
+            <option >Mexico</option>
+      <option >Cuba </option>
+       <option >Jamaica </option>
+        <option >Brazil </option>
+         <option >Argentina </option>
+          <option >Chile </option>
+           <option>Colombia </option>
+            <option >Peru </option>
+             <option >United Kingdom </option>
+             <option >France </option>
+             <option >Germany </option>
+             <option >Italy </option>
+             <option >Spain </option>
+             <option >Netherlands </option>
+             <option >Switzerland </option>
+                <option >Russia </option>
+              <option >Greece </option>
+             <option >Sweden </option>
+             <option >Norway </option>
+             <option >Belgium </option>
+             <option >Austria </option>
+             <option >Portugal </option>
+             <option >China </option>
+             <option >India </option>
+             <option >Japan </option>
+             <option >South Korea </option>
+             <option >Thailand </option>
+             <option >Vietnam </option>
+             <option >Indonesia </option>
+             <option >Malaysia </option>
+             <option >Singapore </option>
+             <option >Pakistan </option>
+             <option >Saudi Arabia </option>
+             <option >United Arab Emirates </option>
+             <option >South Africa </option>
+              <option >Nigeria </option>
+             <option >Egypt </option>
+              <option >Kenya </option>
+             <option >Morocco </option>
+              <option >Ethiopia </option>
+             <option >Tanzania </option>
+             <option >Australia </option>
+             <option >New Zealand </option>
+  </select>
+
+  <br>
+
+  <label for="platform">Vote pour ton site préféré :</label>
+  <select id="platform">
+    <option>YouTube</option>
+    <option>Instagram</option>
+    <option>TikTok</option>
+    <option>Facebook</option>
+    <option>X (Twitter)</option>
+     <option>Snapchat</option>
+    
+  </select>
+
+  <br>
+  <button onclick="vote()">🗳️ Voter</button>
+
+  <h2>📊 Résultats</h2>
+  <canvas id="chart"></canvas>
+
+  <script>
+    // Votes par plateforme (commence à 0)
+    const votes = { YouTube: 0, Instagram: 0, TikTok: 0, Facebook: 0, "X (Twitter)": 0, Snapchat: 0 };
+
+    // Création du graphique
+    const ctx = document.getElementById('chart');
+    const chart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: Object.keys(votes),
+        datasets: [{
+          label: 'Votes',
+          data: Object.values(votes),
+          backgroundColor: 'skyblue'
+        }]
+      }
+    });
+
+    // Fonction appelée quand on clique sur "Voter"
+    function vote() {
+      const platform = document.getElementById('platform').value;
+      votes[platform]++; // ajoute 1 vote
+      chart.data.datasets[0].data = Object.values(votes); // met à jour les données
+      chart.update(); // rafraîchit le graphique
+    }
+  </script>
+</body>
+</html>
